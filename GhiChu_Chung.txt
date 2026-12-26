@@ -1,4 +1,5 @@
 ĐỀ TÀI 7 - GHI CHÚ CHUNG CHO CẢ NHÓM
+- Mỗi người một nhánh (tin-heap, viet-radix, bao-io), TV1 merge. Đổi interface phải báo nhóm.
 
 1. Công nghệ, dữ liệu
 - Java. Demo Console trước, còn thời gian thì làm Swing.
