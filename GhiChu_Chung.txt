@@ -1,0 +1,35 @@
+ĐỀ TÀI 7 - GHI CHÚ CHUNG CHO CẢ NHÓM
+
+1. Công nghệ, dữ liệu
+- Java. Demo Console trước, còn thời gian thì làm Swing.
+- Đề xuất dữ liệu tiếng Việt không dấu, >= 100.000 từ khóa không trùng.
+- File UTF-8, mỗi dòng: từ khóa<Tab>tần suất. Kèm file mẫu 1.000 từ.
+- Lưu tần suất mới ra file khi thoát.
+
+2. Interface model.AutocompleteEngine (StandardTrie và CompressedTrie cùng implements)
+- void insert(String word, long frequency): từ đã có thì ghi đè; tần suất âm thì ném IllegalArgumentException; chuỗi rỗng thì bỏ qua
+- List<KeywordEntry> suggest(String prefix, int k)
+- boolean incrementFrequency(String word): cộng 1, từ không tồn tại trả false
+- long getNodeCount()
+- long getWordCount()
+- List<KeywordEntry> getAllEntries(): không đảm bảo thứ tự
+
+3. TV2: package core.heap
+- MinHeap<T> nhận Comparator<T>: push, pop, peek, size, isEmpty
+- TopKSuggestor: new TopKSuggestor(int k), void offer(String word, long frequency), List<KeywordEntry> getResult()
+- File TopKSuggestor.java hiện có là bản TẠM (gom hết rồi sắp xếp), TV2 thay ruột bằng MinHeap, giữ nguyên tên hàm.
+
+4. Quy tắc chung
+- Xếp hạng: tần suất giảm dần, đồng hạng theo String.compareTo tăng dần. So sánh bằng Long.compare.
+- Chuẩn hóa bằng model.TextNormalizer (NFC, chữ thường Locale.ROOT, bỏ khoảng trắng hai đầu).
+- Tiền tố rỗng: Top-k toàn từ điển.
+- Không khớp hoặc k <= 0: trả danh sách rỗng, không trả null.
+- Số nút có tính nút gốc.
+
+5. TV3: package core.trie, tạo RadixNode.java và CompressedTrie.java; đối chiếu Top-k với StandardTrie.
+   TV4: package io_ui; nạp dữ liệu qua insert, lưu file qua getAllEntries.
+
+6. Git và mốc
+- Mỗi người một nhánh (tv2-heap, tv3-radix, tv4-io), TV1 merge. Đổi interface phải báo nhóm.
+- Trước Buổi 14: Standard Trie, Heap, dữ liệu, DataLoader, khung Trie nén.
+- Trước Buổi 16: xong toàn bộ code và benchmark.
