@@ -26,7 +26,7 @@ PowerShell:
     git commit -m "Khung du an va StandardTrie"
     git remote add origin <URL-repo-cua-nhom>
     git push -u origin main
-    git branch tv2-heap
-    git branch tv3-radix
-    git branch tv4-io
-    git push origin tv2-heap tv3-radix tv4-io
+    git branch tin-heap
+    git branch viet-radix
+    git branch bao-io
+    git push origin tin-heap viet-radix bao-io
