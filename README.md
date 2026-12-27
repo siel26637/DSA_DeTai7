@@ -2,8 +2,6 @@
 
 **Môn học:** Cấu trúc dữ liệu và giải thuật
 
-**Tên nhóm:** ...
-
 ## Thành viên
 
 | MSSV | Họ và tên | Phần việc |
@@ -56,8 +54,3 @@ java -cp out TrieCompareTest
 java -cp out MinHeapTest
 ```
 
-## Quy ước
-
-- Dữ liệu: `data/keywords_100k.txt`, mỗi dòng gồm `từ khóa<Tab>tần suất`.
-- Xếp hạng: tần suất giảm dần, đồng hạng theo thứ tự từ điển.
-- Chuỗi nhập được đổi về chữ thường và bỏ khoảng trắng hai đầu.
