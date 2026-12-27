@@ -29,7 +29,7 @@ public class DatasetGenerator {
     }
 
     private static List<String> generateVietnameseKeywords(int targetCount) {
-        // Dùng LinkedHashSet để giữ thứ tự ưu tiên (từ ngắn, phổ biến nằm ở top đầu) và chống trùng tuyệt đối
+    
         Set<String> uniqueWords = new LinkedHashSet<>(targetCount * 2);
 
         String[] intents = {
@@ -68,19 +68,16 @@ public class DatasetGenerator {
             "sai gon", "binh thanh", "thu duc", "cau giay", "hoan kiem", "tan binh"
         };
 
-        // 1. Thêm các từ khóa gốc ngắn trước để đứng top đầu Zipf
         for (String topic : topics) {
             uniqueWords.add(normalizeBasic(topic));
         }
 
-        // 2. Ghép intent + topic
         for (String intent : intents) {
             for (String topic : topics) {
                 uniqueWords.add(normalizeBasic(intent + " " + topic));
             }
         }
 
-        // 3. Ghép intent + topic + modifier (tạo > 110.000 tổ hợp tự nhiên)
         List<String> longTail = new ArrayList<>();
         for (String intent : intents) {
             for (String topic : topics) {
@@ -89,7 +86,6 @@ public class DatasetGenerator {
                 }
             }
         }
-        // Xáo trộn phần long-tail với seed cố định để tái lập được kết quả
         Collections.shuffle(longTail, new Random(42));
 
         for (String phrase : longTail) {
