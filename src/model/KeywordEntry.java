@@ -10,6 +10,13 @@ public class KeywordEntry {
         this.word = word;
         this.frequency = frequency;
     }
+        public String getWord() {
+        return word;
+    }
+
+    public long getFrequency() {
+        return frequency;
+    }
 
     @Override
     public boolean equals(Object other) {
