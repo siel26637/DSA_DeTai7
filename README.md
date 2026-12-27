@@ -1,5 +1,14 @@
 # Đề tài 7: Gợi ý tự hoàn thành từ khóa
 
+**Tên nhóm:** ...
+
+## Thành viên
+| MSSV | Họ và tên | Phần việc |
+| Lê Chấn Phát | 25133053 | Standard Trie, tích hợp |
+| Đoàn Đức Tín | 25133073 | Heap, Top-k |
+| Phạm Quốc Việt | 25133083 | Compressed Trie |
+| Nguyễn Hoàng Gia Bảo | 25133008 | Dữ liệu, demo, benchmark |
+
 ## Cấu trúc
 - `src/model`: KeywordEntry, AutocompleteEngine, TextNormalizer
 - `src/core/trie`: TrieNode, StandardTrie
